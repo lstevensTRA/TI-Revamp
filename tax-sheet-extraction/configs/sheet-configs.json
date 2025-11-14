@@ -1,0 +1,218 @@
+{
+  "sheet_names": {
+    "AT_SUMMARY": "AT Summary",
+    "WI_SUMMARY": "WI Summary",
+    "TRT_SUMMARY": "TRT Summary",
+    "ROA_AT_SUMMARY": "ROA p2 Summary",
+    "ROA_TRT_SUMMARY": "ROA Summary",
+    "TAX_PROJECTION": "Tax Projection",
+    "DEFAULT": "Sheet1",
+    "TAX_INVESTIGATION": "Tax Investigation",
+    "LOGIQS_UPLOAD": "Logiqs Upload",
+    "AT_RAW_DATA": "AT Raw Data",
+    "WI_RAW_DATA": "WI Raw Data"
+  },
+  "parser_config": {
+    "AT": {
+      "sheet_suffix": "ATs",
+      "headers": [
+        "Response Date",
+        "Form",
+        "Period",
+        "Primary",
+        "Secondary",
+        "Code",
+        "Explanation",
+        "Date",
+        "Data"
+      ]
+    },
+    "WI": {
+      "sheet_suffix": "WIs",
+      "headers": [
+        "Period",
+        "ID",
+        "Request Date",
+        "Response Date",
+        "Tracking Number",
+        "Form Type",
+        "Issuer ID",
+        "Issuer Detail",
+        "Issuer Info",
+        "Recipient ID",
+        "Recipient Detail",
+        "Recipient Info",
+        "Code",
+        "Description",
+        "Amount"
+      ]
+    },
+    "TRT": {
+      "sheet_suffix": "TRTs",
+      "headers": [
+        "Response Date",
+        "Form Number",
+        "Tax Period Ending",
+        "Primary SSN",
+        "Spouse SSN",
+        "Type",
+        "Category",
+        "Sub Category",
+        "Data"
+      ]
+    },
+    "ROA_AT": {
+      "sheet_suffix": "ROAs",
+      "headers": [
+        "Response Date",
+        "Form",
+        "Period",
+        "Primary",
+        "Secondary",
+        "Code",
+        "Explanation",
+        "Date",
+        "Data"
+      ]
+    },
+    "ROA_TRT": {
+      "sheet_suffix": "ROAs",
+      "headers": [
+        "Response Date",
+        "Form Number",
+        "Tax Period Ending",
+        "Primary SSN",
+        "Spouse SSN",
+        "Type",
+        "Category",
+        "Sub Category",
+        "Data"
+      ]
+    },
+    "TI": {
+      "sheet_suffix": "TI",
+      "sheet_name_template": "{case_id} TI 7.3a"
+    }
+  },
+  "raw_data_headers": {
+    "AT_RAW_HEADERS": [
+      "Tax Period for TI",
+      "Return Filed",
+      "Filing Status",
+      "Current Balance (accrued + penalties)",
+      "Tax Period Per Transcript",
+      "Filed Date"
+    ],
+    "WI_RAW_HEADERS": [
+      "Tax Period for TI",
+      "Return Filed",
+      "Filing Status",
+      "Current Balance (accrued + penalties)",
+      "SSN",
+      "Tax Period Per Transcript"
+    ],
+    "WI_YEAR_HEADERS": [
+      "Form Type",
+      "SSN",
+      "Count",
+      "Note",
+      "Form Type",
+      "SSN",
+      "Line Item Needed for TI",
+      "Amount",
+      "Category for Projections",
+      "Part of Tax Projection"
+    ],
+    "TOLLING_HEADERS": [
+      "Tolling Event Tax Period",
+      "Found Toll Type",
+      "Toll Start Date",
+      "Toll End Date",
+      "Amount for First Code",
+      "Amount for Second Code"
+    ],
+    "LEVY_HEADERS": [
+      "Levy Tax Period",
+      "Found Levy Code",
+      "Found Levy Code Description",
+      "Found Levy Date",
+      "Levy Status For Period"
+    ],
+    "CNC_HEADERS": [
+      "C&C Tax Period",
+      "C&C Code",
+      "C&C Code Description",
+      "C&C Date",
+      "C&C Status"
+    ],
+    "LIEN_HEADERS": [
+      "Lien Tax Period",
+      "Found Lien Code",
+      "Lien Date",
+      "Lien Filed Based on Code"
+    ]
+  },
+  "sheet_naming_patterns": {
+    "AT": "{case_id} ATs",
+    "WI": "{case_id} WIs",
+    "TRT": "{case_id} TRTs",
+    "ROA": "{case_id} ROAs",
+    "TI_PUBLIC": "{case_id} TI 7.3a",
+    "TI_HUB": "{case_id} TI 7.3a"
+  },
+  "wi_raw_data_tabs": {
+    "prefix": "WI Raw Data",
+    "range": {
+      "start": 0,
+      "end": 25,
+      "special": [89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99]
+    },
+    "naming": "WI Raw Data {number}",
+    "examples": [
+      "WI Raw Data 00",
+      "WI Raw Data 01",
+      "WI Raw Data 25",
+      "WI Raw Data 89",
+      "WI Raw Data 99"
+    ]
+  },
+  "google_api": {
+    "scopes": [
+      "https://www.googleapis.com/auth/spreadsheets",
+      "https://www.googleapis.com/auth/drive",
+      "https://www.googleapis.com/auth/drive.readonly"
+    ],
+    "api_version": {
+      "sheets": "v4",
+      "drive": "v3"
+    },
+    "rate_limits": {
+      "sheets_batch_update": "100 requests per 100 seconds per user",
+      "sheets_values_batch_update": "100 requests per 100 seconds per user",
+      "drive_api": "1000 requests per 100 seconds per user"
+    }
+  },
+  "openai_models": {
+    "WI_PARSER": "gpt-4o-mini",
+    "AT_ENHANCER": "gpt-3.5-turbo-1106",
+    "TRT_CLEANER": "gpt-4o-mini",
+    "LANGCHAIN_DEFAULT": "gpt-4o-mini"
+  },
+  "logiqs_tps": {
+    "base_url": "https://tps.logiqs.com/publicapi/V3",
+    "endpoints": {
+      "update_case": "UpdateCase/UpdateCase",
+      "create_task": "Task/Task",
+      "case_summary": "Case/Case"
+    },
+    "udf_keys": {
+      "TI_REP": "udf13",
+      "UPSALE_DATE": "udf28",
+      "TAX_LIAB": "udf29",
+      "ASSIGNED_SO": "udf53",
+      "UPSALE_AGENT": "udf73",
+      "COMPLEXITY": "udf91"
+    }
+  }
+}
+

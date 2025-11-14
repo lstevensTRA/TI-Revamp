@@ -1,0 +1,49 @@
+# Supabase Configuration
+
+[project]
+# Project ID (for cloud linking)
+# project_id = "your-project-id"
+
+[auth]
+# Auth settings
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:5173"]
+
+[api]
+# API settings
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+# Database settings
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+# Studio settings
+enabled = true
+port = 54323
+
+[inbucket]
+# Email testing (local)
+enabled = true
+port = 54324
+
+[storage]
+# Storage settings
+enabled = true
+file_size_limit = "50MiB"
+
+[functions]
+# Edge Functions (commented out - not using functions yet)
+# enabled = true
+
+[realtime]
+# Realtime settings
+enabled = true
+
